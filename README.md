@@ -236,7 +236,7 @@ tables are reproducible without the raw data.
 <a name="citation"></a>
 ## Citation
 
-The accompanying paper is under review; its citation will be added upon publication. Until
+The accompanying paper ([arXiv:2608.12330](https://arxiv.org/abs/2608.12330)) is under review at EACL 2027 (ACL Rolling Review); its citation will be added upon publication. Until
 then, cite the software via [CITATION.cff](CITATION.cff) (the "Cite this repository"
 button on GitHub). Every release is archived on Zenodo under DOI
 [10.5281/zenodo.21802837](https://doi.org/10.5281/zenodo.21802837).
