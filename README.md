@@ -11,7 +11,7 @@
 [![Datasets: EXIST 2023 · EDOS](https://img.shields.io/badge/Datasets-EXIST%202023%20%C2%B7%20EDOS-8A2BE2.svg)](#data)
 [![Backbones: gpt-4o · Llama-3.2-3B · Qwen2.5-3B](https://img.shields.io/badge/Backbones-gpt--4o%20%C2%B7%20Llama--3.2--3B%20%C2%B7%20Qwen2.5--3B-0A7E8C.svg)](#results)
 [![Languages: EN · ES](https://img.shields.io/badge/Languages-EN%20%C2%B7%20ES-success.svg)](#results)
-[![Paper: under review](https://img.shields.io/badge/Paper-under%20review-lightgrey.svg)](#citation)
+[![Paper: Findings of EACL 2027](https://img.shields.io/badge/Paper-Findings%20of%20EACL%202027-blue.svg)](#citation)
 
 *Sexism detection is subjective: six annotators often disagree about the same post. RA-DPO
 turns that disagreement into a reliability score that weights preference pairs during DPO
@@ -99,7 +99,9 @@ Selective prediction with `R(x)` on gpt-4o RA-DPO, accuracy at 50% coverage:
   under threshold tuning — calibration failures, not ranking failures.
 - **The learned weights track the annotation protocol.** With six annotators (EXIST),
   agreement carries most of the weight; with three (EDOS), the agreement signal is coarser
-  and confidence takes over. `R(x)` recovers whichever signal is informative.
+  and confidence takes over. On the 3B backbones, confidence alone ranks RA-DPO and
+  Standard DPO better than the full score, so compare `R(x)` with MaxProb on held-out data
+  before adopting it.
 - **The deployable setting keeps most of the headroom.** Replacing true agreement with a
   text-based regressor (Twitter-XLM-R, Pearson r = 0.351) still exceeds both the
   confidence-only baseline and the no-agreement floor.
@@ -152,7 +154,7 @@ git clone https://github.com/mohammadi-hadi/RA-DPO.git
 cd RA-DPO
 
 python -m venv venv && source venv/bin/activate
-pip install -e ".[all]"          # or: pip install -r requirements.txt (pinned research env)
+pip install -e ".[all]"          # or: pip install -r requirements.txt (full research env)
 export OPENAI_API_KEY='sk-...'   # only needed for the hosted-model track
 ```
 
@@ -165,7 +167,7 @@ python scripts/run_pipeline.py --stages training efficiency
 python scripts/run_pipeline.py --max-samples 50     # small-sample debug run
 ```
 
-Local 3B mirror (no API key; fp16 on Apple Silicon, bitsandbytes on CUDA):
+Local 3B mirror (no API key; fp32 on Apple Silicon, bitsandbytes on CUDA):
 
 ```bash
 python scripts/local_pipeline/run_all.py            # stages 01-07, resume-safe
@@ -215,7 +217,7 @@ RA-DPO/
 │   └── local_pipeline/      hermetic 3B mirror of the hosted track (stages 01-07 + validator)
 ├── paper_assets/            shared figure-style helpers
 ├── results/                 per-instance prediction arrays (shipped); everything else generated
-└── requirements.txt         pinned research environment (superset of the package deps)
+└── requirements.txt         full research environment (superset of the package deps)
 ```
 
 <a name="data"></a>
@@ -230,14 +232,27 @@ Neither dataset is redistributed here.
   `configs/edos_pipeline.yaml`.
 
 The shipped per-instance arrays in `results/` contain predictions, confidences, agreement
-scores, and token-uncertainty scores only — no dataset text — so the coverage-accuracy
+scores, token-uncertainty scores and correctness flags (plus dataset item IDs for EDOS), but
+no dataset text, so the coverage-accuracy
 tables are reproducible without the raw data.
 
 <a name="citation"></a>
 ## Citation
 
-The accompanying paper ([arXiv:2608.12330](https://arxiv.org/abs/2608.12330)) is under review at EACL 2027 (ACL Rolling Review); its citation will be added upon publication. Until
-then, cite the software via [CITATION.cff](CITATION.cff) (the "Cite this repository"
+The paper is accepted at Findings of EACL 2027
+([arXiv:2608.12330](https://arxiv.org/abs/2608.12330)). If you use this code, please cite:
+
+```bibtex
+@inproceedings{mohammadi2027radpo,
+  title     = {{RA-DPO}: Reliability-Aware Preference Optimization and Selective Prediction for Sexism Detection},
+  author    = {Mohammadi, Hadi and Wang, Shihan and Raeissi, Masoume M. and Giachanou, Anastasia},
+  booktitle = {Findings of the Association for Computational Linguistics: EACL 2027},
+  year      = {2027},
+  note      = {To appear. arXiv:2608.12330}
+}
+```
+
+The software is also citable via [CITATION.cff](CITATION.cff) (the "Cite this repository"
 button on GitHub). Every release is archived on Zenodo under DOI
 [10.5281/zenodo.21802837](https://doi.org/10.5281/zenodo.21802837).
 
@@ -252,3 +267,5 @@ EXIST 2023 and EDOS datasets are not included and are governed by their own usag
   organization segment replaced with `anonymized-org`; such models are only callable from
   the owning API organization in any case. Raw fine-tune job IDs (`ftjob-...`) carry no
   organization information and are likewise resolvable only inside the owning organization.
+- `results/final_reliability_3factor/gpt-4o-mini_SFT.json` comes from an extra gpt-4o-mini
+  SFT run that the paper does not report.

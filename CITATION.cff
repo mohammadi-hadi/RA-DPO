@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below. The accompanying paper is under review; its citation will be added upon publication."
+message: "If you use this software, please cite the paper below (Findings of EACL 2027)."
 title: "RA-DPO: Reliability-Aware Preference Optimization and Selective Prediction for Sexism Detection"
 type: software
 authors:
@@ -13,3 +13,28 @@ license: MIT
 doi: 10.5281/zenodo.21802837
 version: 0.1.1
 date-released: 2026-08-05
+preferred-citation:
+  type: conference-paper
+  title: "RA-DPO: Reliability-Aware Preference Optimization and Selective Prediction for Sexism Detection"
+  authors:
+    - family-names: Mohammadi
+      given-names: Hadi
+      orcid: "https://orcid.org/0000-0003-0860-9200"
+    - family-names: Wang
+      given-names: Shihan
+    - family-names: Raeissi
+      given-names: Masoume M.
+    - family-names: Giachanou
+      given-names: Anastasia
+  collection-title: "Findings of the Association for Computational Linguistics: EACL 2027"
+  conference:
+    name: "EACL 2027"
+    city: Athens
+    country: GR
+    date-start: 2027-03-09
+    date-end: 2027-03-14
+  year: 2027
+  url: "https://arxiv.org/abs/2608.12330"
+  identifiers:
+    - type: other
+      value: "arXiv:2608.12330"
