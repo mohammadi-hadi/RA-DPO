@@ -35,29 +35,29 @@ R(x) = alpha * confidence + beta * agreement + gamma * (1 - token_uncertainty)
 whose weights are learned by out-of-fold logistic regression (5-fold, leakage-free). The
 score has two jobs:
 
-- **Training** — the model-independent part (agreement + token uncertainty) ranks the
+- **Training**: the model-independent part (agreement + token uncertainty) ranks the
   preference pairs; DPO trains on the most reliable subset, or on all pairs with
   reliability-weighted duplication (the RA-DPO variant).
-- **Inference** — the full score gates abstention: the model answers only when
+- **Inference**: the full score gates abstention; the model answers only when
   `R(x) >= tau`, with `tau` chosen by a harmonic-mean sweep over accuracy and coverage.
 
-Everything is evaluated on two corpora that publish per-annotator labels — EXIST 2023
-(six annotators, EN/ES) and EDOS (three annotators, EN) — and on three backbones:
+Everything is evaluated on two corpora that publish per-annotator labels, EXIST 2023
+(six annotators, EN/ES) and EDOS (three annotators, EN), and on three backbones:
 OpenAI `gpt-4o` plus two open-weight 3B models.
 
 ## Key Features
 
-- **One score, two uses** — the same reliability estimate selects/weights training pairs and
+- **One score, two uses**: the same reliability estimate selects/weights training pairs and
   drives PREDICT/ABSTAIN at inference
-- **Three agreement settings** — true annotator agreement (upper bound), agreement predicted
+- **Three agreement settings**: true annotator agreement (upper bound), agreement predicted
   from text by a fine-tuned encoder (deployable), and no agreement (floor)
-- **Honest matched-budget controls** — every selection arm has a size-matched random
+- **Honest matched-budget controls**: every selection arm has a size-matched random
   counterpart, so "selection vs. less data" is answered by experiment, not assumption
-- **Decision-threshold audit** — separates real fine-tuning gains from what a tuned decision
+- **Decision-threshold audit**: separates real fine-tuning gains from what a tuned decision
   threshold on the untrained base can already reach
-- **Hermetic local mirror** — the 3B track re-implements the hosted track stage by stage,
+- **Hermetic local mirror**: the 3B track re-implements the hosted track stage by stage,
   with a validator that bit-checks shared arrays and fails closed
-- **Shipped per-instance arrays** — predictions, confidences, agreements, and
+- **Shipped per-instance arrays**: predictions, confidences, agreements, and
   token-uncertainty scores for every model (no dataset text), so the coverage-accuracy
   tables reproduce without any API access
 
@@ -90,13 +90,13 @@ Selective prediction with `R(x)` on gpt-4o RA-DPO, accuracy at 50% coverage:
   abstention improves every training variant on both corpora and all three backbones.
 - **Selection does not beat random.** At a matched pair budget, reliability-ranked subsets
   and random subsets are statistically tied in all five controls (McNemar p = 0.22–1.00).
-  The training-side result is data efficiency — 30% of the pairs matches full-data DPO with
-  3.3x less data — not smarter pair picking.
+  The training-side result is data efficiency (30% of the pairs matches full-data DPO with
+  3.3x less data), not smarter pair picking.
 - **The threshold audit separates learning from recalibration.** Every fine-tuned gpt-4o
   variant except the Ambiguous-only control exceeds the base model's best-threshold ceiling
   (0.800–0.826 vs. 0.764), so the hosted-track gains are real learning. Low-budget gains on
   the 3B backbones do not clear that bar, and both SFT collapses (0.369, 0.546) recover
-  under threshold tuning — calibration failures, not ranking failures.
+  under threshold tuning: calibration failures, not ranking failures.
 - **The learned weights track the annotation protocol.** With six annotators (EXIST),
   agreement carries most of the weight; with three (EDOS), the agreement signal is coarser
   and confidence takes over. On the 3B backbones, confidence alone ranks RA-DPO and
@@ -187,7 +187,7 @@ fails closed: any violation exits non-zero.
 ## Why Abstain Instead of Select?
 
 Both uses of `R(x)` were tested against controls, and only one survived. Ranking training
-pairs by reliability never separates from a random draw of the same size — the top of the
+pairs by reliability never separates from a random draw of the same size: the top of the
 ranking is dominated by unanimous examples, and narrowing the training distribution costs as
 much as the cleaner labels gain. Ranking *test* examples by the same score is a different
 story: examples the annotators disagreed on are exactly the ones the model gets wrong, so
@@ -225,10 +225,10 @@ RA-DPO/
 
 Neither dataset is redistributed here.
 
-- **EXIST 2023** — request from the organizers via the
+- **EXIST 2023**: request from the organizers via the
   [EXIST 2023 site](http://nlp.uned.es/exist2023/). Place `EXIST2023_training.json` in the
   repository root and the official test/evaluation folder as `EXIST 2023 Dataset/`.
-- **EDOS** (SemEval-2023 Task 10) — download from the authors' release; paths are set in
+- **EDOS** (SemEval-2023 Task 10): download from the authors' release; paths are set in
   `configs/edos_pipeline.yaml`.
 
 The shipped per-instance arrays in `results/` contain predictions, confidences, agreement
