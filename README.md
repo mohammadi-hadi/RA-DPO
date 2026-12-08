@@ -170,7 +170,7 @@ python scripts/run_pipeline.py --max-samples 50     # small-sample debug run
 Local 3B mirror (no API key; fp32 on Apple Silicon, bitsandbytes on CUDA):
 
 ```bash
-python scripts/local_pipeline/run_all.py            # stages 01-07, resume-safe
+python scripts/local_pipeline/run_all.py            # six stages (01, 02, 04 to 07), resume-safe
 python scripts/local_pipeline/validate.py           # invariant checks; exit 0 = green
 ```
 
