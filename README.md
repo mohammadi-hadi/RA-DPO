@@ -214,7 +214,7 @@ RA-DPO/
 │   ├── analysis/            OOF weight fitting, bootstrap statistics, subset analysis
 │   ├── arr_ablations/       R(x) component ablation, threshold audit, matched-budget
 │   │                        controls, low-budget selection arms, EDOS track
-│   └── local_pipeline/      hermetic 3B mirror of the hosted track (stages 01-07 + validator)
+│   └── local_pipeline/      hermetic 3B mirror of the hosted track (stages 01, 02, 04 to 07 + validator)
 ├── paper_assets/            shared figure-style helpers
 ├── results/                 per-instance prediction arrays (shipped); everything else generated
 └── requirements.txt         full research environment (superset of the package deps)
